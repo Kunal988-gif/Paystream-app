@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayStream | Digital Finance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="landing-page" class="landing-container">
+        <div class="hero-content">
+            <div class="glowing-orb"></div>
+            <h1 class="animate-up">PayStream.</h1>
+            <p class="animate-up delay-1">Seamless Payments. Smart Wallets.</p>
+            <button class="cta-btn animate-up delay-2" onclick="enterApp()">Open Dashboard</button>
+        </div>
+    </div>
+
+    <div class="app-container" id="main-app" style="display: none;">
+        
+        <aside class="sidebar">
+            <h2>PayStream.</h2>
+            <nav>
+                <button class="nav-btn active" onclick="switchTab('dashboard', event)">Dashboard</button>
+                <button class="nav-btn" onclick="switchTab('transfer', event)">Send Money</button>
+                <button class="nav-btn" onclick="switchTab('wallet', event)">Wallet & Cards</button>
+            </nav>
+        </aside>
+
+        <main class="content">
+            
+            <section id="dashboard" class="tab-content active">
+                <header>
+                    <h1>Overview</h1>
+                    <p>Track your digital wealth in real-time.</p>
+                </header>
+                <div class="card balance-card hover-effect">
+                    <h3>Available Wallet Balance</h3>
+                    <h2 id="display-balance">₹0</h2>
+                </div>
+                <div class="recent-activity mt-2">
+                    <h3>Transaction History</h3>
+                    <ul id="transaction-list">
+                        </ul>
+                </div>
+            </section>
+
+            <section id="transfer" class="tab-content">
+                <header>
+                    <h1>Send Money</h1>
+                    <p>Instant peer-to-peer digital transfers.</p>
+                </header>
+                <div class="form-container card hover-effect">
+                    <div class="input-group">
+                        <label>Recipient Name or UPI ID</label>
+                        <input type="text" id="send-recipient" placeholder="e.g., rahul@upi">
+                    </div>
+                    <div class="input-group">
+                        <label>Amount (₹)</label>
+                        <input type="number" id="send-amount" placeholder="Enter amount">
+                    </div>
+                    <button class="primary-btn" onclick="processTransfer()">Send Now</button>
+                    <p id="transfer-status" class="status-msg"></p>
+                </div>
+            </section>
+
+            <section id="wallet" class="tab-content">
+                <header>
+                    <h1>Wallet & Cards</h1>
+                    <p>Manage your funding sources.</p>
+                </header>
+                
+                <div class="form-container card hover-effect mb-2">
+                    <h3>Top Up Wallet</h3>
+                    <div class="input-group mt-1">
+                        <input type="number" id="topup-amount" placeholder="Amount to add (₹)">
+                    </div>
+                    <button class="success-btn" onclick="addMoneyToWallet()">Add to Wallet</button>
+                    <p id="topup-status" class="status-msg"></p>
+                </div>
+
+                <div class="cards-manager">
+                    <h3>Linked Cards</h3>
+                    <div id="cards-list" class="mt-1">
+                        </div>
+                    <button class="outline-btn mt-1" onclick="openCardModal()">+ Link New Card</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="card-modal" class="modal">
+        <div class="modal-content">
+            <h3>Link a Debit/Credit Card</h3>
+            <div class="input-group mt-1">
+                <input type="text" id="card-number" placeholder="Card Number (16 digits)" maxlength="16">
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <input type="text" id="card-exp" placeholder="MM/YY" style="width: 50%;">
+                <input type="password" id="card-cvv" placeholder="CVV" maxlength="3" style="width: 50%;">
+            </div>
+            <div class="modal-actions mt-1">
+                <button class="primary-btn" onclick="saveNewCard()">Save Card</button>
+                <button class="cancel-btn" onclick="closeCardModal()">Cancel</button>
+            </div>
+            <p id="card-modal-status" class="status-msg"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
